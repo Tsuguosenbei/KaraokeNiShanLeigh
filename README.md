@@ -1,6 +1,6 @@
 # KaraokeNiShanLeigh
 
-A personal karaoke studio with a dark purple/blue interface, a videoke-style queue, singer names, and official YouTube playback. The site does not insert advertising. YouTube may show its own advertising; the application does not block it. Only import local media that you own or have permission to use.
+A personal karaoke studio with a mascot-inspired navy, royal blue and gold interface, a videoke-style queue, singer names, and official YouTube playback. The site does not insert advertising. YouTube may show its own advertising; the application does not block it. Only import local media that you own or have permission to use.
 
 ## Requirements
 
