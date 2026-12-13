@@ -2,6 +2,7 @@ import express from 'express';
 import rateLimit from 'express-rate-limit';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {installRooms} from './room-routes.mjs';
 import {createSearch} from './search.mjs';
 const app=express();const root=fileURLToPath(new URL('../',import.meta.url));
 const limit=Number(process.env.YOUTUBE_SEARCH_DAILY_LIMIT||90);
@@ -13,6 +14,7 @@ app.get('/api/health',(_,res)=>res.json({ok:true,searchConfigured:service.config
 app.get('/api/search',rateLimit({windowMs:60_000,limit:12,standardHeaders:true,legacyHeaders:false,message:{error:'Too many searches. Try again in a minute.'}}),async(req,res)=>{
  res.set('Cache-Control','no-store');try{if(typeof req.query.q!=='string')return res.status(400).json({error:'Enter a search query.'});res.json({songs:await service.search(req.query.q)});}catch(e){res.status(e.status||500).json({error:e.status?e.message:'Search failed. Try again.'});}
 });
+installRooms(app);
 app.use('/api',(_,res)=>res.status(404).json({error:'Not found'}));
 app.use(express.static(path.join(root,'dist')));
 app.get('*',(_,res)=>res.sendFile(path.join(root,'dist','index.html')));
